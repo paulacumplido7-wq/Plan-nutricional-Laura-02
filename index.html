@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Plan nutricional | Laura Fernandez | CUMPLIDOCONTIGO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,340;0,9..144,440;0,9..144,560;0,9..144,620;1,9..144,440&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --crema:#FFFDF7;
+    --beige:#EFE5D8;
+    --amarillo:#FFF3BF;
+    --rosa:#F7DDE2;
+    --texto:#4B4038;
+    --texto-suave:#8A7D71;
+    --blanco:#FFFFFF;
+    --linea: rgba(75,64,56,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  html,body{max-width:100%;overflow-x:hidden;}
+  body{
+    margin:0;
+    background:var(--crema);
+    color:var(--texto);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  ::selection{background:var(--rosa);}
+  .serif{font-family:'Fraunces', serif;}
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:0 24px 100px;
+    padding-left:max(24px, env(safe-area-inset-left));
+    padding-right:max(24px, env(safe-area-inset-right));
+  }
+
+  @keyframes fadeUp{
+    from{opacity:0; transform:translateY(10px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+  .fade{animation:fadeUp .6s ease both;}
+
+  header{
+    padding:64px 24px 0;
+    text-align:center;
+  }
+  .eyebrow{
+    font-size:11px;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--texto-suave);
+    margin-bottom:14px;
+  }
+  .subtitle{
+    font-style:italic;
+    font-size:14px;
+    color:var(--texto-suave);
+    margin:0 0 22px;
+  }
+  .clienta-nombre{
+    font-size:clamp(38px,9vw,58px);
+    font-weight:560;
+    margin:0 0 6px;
+    letter-spacing:-0.015em;
+    line-height:1.02;
+  }
+  .linea-deco{
+    width:44px;
+    height:1px;
+    background:var(--texto);
+    opacity:0.35;
+    margin:26px auto 34px;
+  }
+
+  .fechas-linea{
+    display:flex;
+    justify-content:center;
+    gap:0;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+  }
+  .fecha-item{
+    padding:0 22px;
+    text-align:center;
+    border-right:1px solid var(--linea);
+  }
+  .fecha-item:last-child{border-right:none;}
+  .fecha-item .label{
+    font-size:9.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--texto-suave);
+    margin-bottom:7px;
+  }
+  .fecha-item .valor{
+    font-family:'Fraunces', serif;
+    font-size:16px;
+    font-weight:560;
+  }
+  .fecha-item.destacado .valor{color:#B5786F;}
+
+  .macros-fila{
+    display:flex;
+    justify-content:center;
+    gap:38px;
+    margin-bottom:20px;
+  }
+  .macro-item{text-align:center;}
+  .macro-item .valor{
+    font-family:'Fraunces', serif;
+    font-size:34px;
+    font-weight:440;
+    line-height:1;
+  }
+  .macro-item .label{
+    font-size:10px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--texto-suave);
+    margin-top:8px;
+  }
+  .estructura-texto{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--texto-suave);
+    font-style:italic;
+    margin-bottom:50px;
+  }
+
+  nav{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(255,253,247,0.94);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--linea);
+    display:flex;
+    justify-content:center;
+    gap:2px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding:0 16px;
+  }
+  nav::-webkit-scrollbar{display:none;}
+  nav button{
+    flex:0 0 auto;
+    background:none;
+    border:none;
+    font-family:'Inter', sans-serif;
+    font-size:12.5px;
+    letter-spacing:0.02em;
+    font-weight:600;
+    color:var(--texto-suave);
+    padding:17px 15px;
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+    white-space:nowrap;
+    transition:color .2s, border-color .2s;
+  }
+  nav button.active{
+    color:var(--texto);
+    border-color:#B5786F;
+  }
+
+  section.page{display:none;padding-top:44px;}
+  section.page.active{display:block;}
+
+  .bienvenida{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:400;
+    font-style:italic;
+    line-height:1.6;
+    text-align:center;
+    color:var(--texto);
+    margin-bottom:44px;
+    padding:0 6px;
+  }
+
+  .prioridades{margin-bottom:50px;}
+  .prioridades h3{
+    font-size:11px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--texto-suave);
+    text-align:center;
+    margin:0 0 22px;
+    font-weight:600;
+  }
+  .prioridad-item{
+    display:flex;
+    gap:16px;
+    align-items:baseline;
+    padding:16px 0;
+    border-top:1px solid var(--linea);
+    font-size:14.5px;
+    line-height:1.55;
+  }
+  .prioridad-item:last-child{border-bottom:1px solid var(--linea);}
+  .prioridad-item .n{
+    font-family:'Fraunces', serif;
+    font-size:13px;
+    color:var(--texto-suave);
+    min-width:16px;
+  }
+
+  .nota-legal{
+    text-align:center;
+    font-size:11px;
+    font-style:italic;
+    color:var(--texto-suave);
+    opacity:0.7;
+    margin-top:40px;
+  }
+
+  .dia-bloque{margin-bottom:8px;}
+  .dia-header{
+    display:flex;
+    align-items:baseline;
+    gap:16px;
+    padding:26px 0 14px;
+    cursor:pointer;
+    border-top:1px solid var(--linea);
+  }
+  .dia-num{
+    font-family:'Fraunces', serif;
+    font-size:38px;
+    font-weight:340;
+    color:var(--rosa);
+    -webkit-text-stroke:1px #B5786F;
+    line-height:1;
+    min-width:52px;
+  }
+  .dia-titulo-txt{
+    font-family:'Fraunces', serif;
+    font-size:21px;
+    font-weight:560;
+    flex:1;
+  }
+  .dia-chevron{
+    font-size:15px;
+    color:var(--texto-suave);
+    transition:transform .25s ease;
+    align-self:center;
+  }
+  .dia-bloque.open .dia-chevron{transform:rotate(180deg);}
+  .dia-cuerpo{max-height:0; overflow:hidden; transition:max-height .4s ease;}
+  .dia-bloque.open .dia-cuerpo{max-height:6000px;}
+  .dia-cuerpo-inner{padding:6px 0 30px 68px;}
+
+  .comida-bloque{margin-bottom:28px;}
+  .comida-bloque:last-child{margin-bottom:6px;}
+  .comida-tipo{
+    font-size:10px;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:#B5786F;
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  .comida-receta{
+    font-family:'Fraunces', serif;
+    font-size:18px;
+    font-weight:560;
+    margin:0 0 12px;
+    line-height:1.3;
+  }
+  .subbloque-titulo{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.04em;
+    color:var(--texto-suave);
+    margin:14px 0 6px;
+  }
+  table.tabla-ing{
+    width:100%;
+    table-layout:fixed;
+    border-collapse:collapse;
+    font-size:13.5px;
+  }
+  table.tabla-ing tr{border-top:1px solid var(--linea);}
+  table.tabla-ing tr:first-child{border-top:none;}
+  table.tabla-ing td{
+    padding:8px 4px;
+    vertical-align:top;
+    overflow-wrap:break-word;
+    word-break:break-word;
+  }
+  table.tabla-ing td:first-child{width:54%;}
+  table.tabla-ing td:nth-child(2){
+    width:46%;
+    text-align:right;
+    font-weight:600;
+    color:var(--texto);
+    white-space:normal;
+    padding-left:10px;
+  }
+  .elaboracion{
+    margin-top:13px;
+    font-size:13px;
+    font-style:italic;
+    color:var(--texto-suave);
+    line-height:1.6;
+    padding-left:14px;
+    border-left:2px solid var(--rosa);
+  }
+
+  .bloque-titulo-pagina{
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    text-align:center;
+    margin:0 0 8px;
+  }
+  .bloque-subtitulo-pagina{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--texto-suave);
+    font-style:italic;
+    margin-bottom:38px;
+  }
+  .clave-item{
+    display:flex;
+    gap:18px;
+    align-items:baseline;
+    padding:18px 0;
+    border-top:1px solid var(--linea);
+    font-size:14.5px;
+    line-height:1.55;
+  }
+  .clave-item:last-child{border-bottom:1px solid var(--linea);}
+  .clave-item .num{
+    font-family:'Fraunces', serif;
+    font-size:15px;
+    color:#B5786F;
+    min-width:20px;
+  }
+  .mensaje-final{
+    margin-top:36px;
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:16px;
+    line-height:1.65;
+    text-align:center;
+    color:var(--texto);
+    padding:0 8px;
+  }
+
+  .compra-intro{
+    font-size:13px;
+    color:var(--texto-suave);
+    text-align:center;
+    margin-bottom:36px;
+    font-style:italic;
+  }
+  .cat-block{margin-bottom:30px;}
+  .cat-title{
+    font-size:10.5px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:#B5786F;
+    margin-bottom:10px;
+    border-bottom:1px solid var(--linea);
+    padding-bottom:8px;
+  }
+  .item-compra{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    padding:13px 2px;
+    border-bottom:1px solid var(--linea);
+    font-size:14px;
+    min-height:44px;
+  }
+  .item-compra input[type=checkbox]{
+    width:20px;height:20px;
+    margin-top:1px;
+    accent-color:#B5786F;
+    flex-shrink:0;
+    cursor:pointer;
+  }
+  .item-compra label{flex:1 1 auto; min-width:0; cursor:pointer; line-height:1.4; padding-top:1px;}
+  .item-compra.checked label{opacity:0.38; text-decoration:line-through;}
+  .item-compra .cantidad{
+    flex:0 0 auto;
+    max-width:44%;
+    padding-left:8px;
+    font-size:11.5px;
+    line-height:1.4;
+    color:var(--texto-suave);
+    white-space:normal;
+    overflow-wrap:break-word;
+    word-break:break-word;
+    text-align:right;
+  }
+  .reset-btn{
+    display:block;
+    margin:26px auto 0;
+    background:none;
+    border:1px solid var(--linea);
+    color:var(--texto-suave);
+    font-family:'Inter', sans-serif;
+    font-size:13px;
+    padding:12px 22px;
+    border-radius:30px;
+    cursor:pointer;
+    min-height:44px;
+  }
+
+  /* Ajustes para pantallas de móvil pequeñas: mismo diseño, más aire y sin cortes */
+  @media (max-width:480px){
+    .wrap{padding-left:max(18px, env(safe-area-inset-left)); padding-right:max(18px, env(safe-area-inset-right));}
+    header{padding:40px 4px 0;}
+    .clienta-nombre{font-size:clamp(34px,11vw,50px);}
+    .linea-deco{margin:20px auto 26px;}
+    .fechas-linea{margin-bottom:32px;}
+    .fecha-item{padding:0 14px;}
+    .macros-fila{gap:24px; margin-bottom:16px;}
+    .macro-item .valor{font-size:30px;}
+    .estructura-texto{margin-bottom:38px;}
+    nav{gap:0; padding:0 8px; justify-content:flex-start;}
+    nav button{padding:15px 12px; font-size:12px;}
+    .dia-cuerpo-inner{padding:6px 0 26px 28px;}
+    .dia-num{font-size:32px; min-width:40px;}
+    .dia-titulo-txt{font-size:19px;}
+    .dia-header{gap:12px;}
+    table.tabla-ing td:first-child{width:56%;}
+    table.tabla-ing td:nth-child(2){width:44%;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow fade">CUMPLIDOCONTIGO</div>
+    <p class="subtitle fade" style="animation-delay:.05s">Plan nutricional personalizado</p>
+    <h1 class="clienta-nombre serif fade" style="animation-delay:.1s">Laura<br>Fernandez</h1>
+    <div class="linea-deco fade" style="animation-delay:.15s"></div>
+
+    <div class="fechas-linea fade" style="animation-delay:.2s">
+      <div class="fecha-item">
+        <div class="label">Inicio</div>
+        <div class="valor">19 jul</div>
+      </div>
+      <div class="fecha-item destacado">
+        <div class="label">Check-in</div>
+        <div class="valor">1 sept</div>
+      </div>
+      <div class="fecha-item destacado">
+        <div class="label">Renovación</div>
+        <div class="valor">15 sept</div>
+      </div>
+    </div>
+
+    <div class="macros-fila fade" style="animation-delay:.25s">
+      <div class="macro-item"><div class="valor">125</div><div class="label">Proteína (g)</div></div>
+      <div class="macro-item"><div class="valor">200</div><div class="label">Hidratos (g)</div></div>
+      <div class="macro-item"><div class="valor">55</div><div class="label">Grasas (g)</div></div>
+    </div>
+    <div class="estructura-texto fade" style="animation-delay:.3s">3 comidas + 1 snack</div>
+  </header>
+
+  <nav id="nav">
+    <button data-page="inicio" class="active">Inicio</button>
+    <button data-page="semanal">Plan semanal</button>
+    <button data-page="claves">Claves</button>
+    <button data-page="compra">Lista de la compra</button>
+  </nav>
+
+  <section id="page-inicio" class="page active">
+    <p class="bienvenida">"Laura, este plan está pensado para que puedas comer cosas ricas, organizarte y avanzar sin complicarlo más de la cuenta. No necesitas hacerlo todo perfecto. Lo importante es ir aplicándolo, observar cómo te sientes y contarme cualquier dificultad para que podamos adaptarlo contigo."</p>
+
+    <div class="prioridades">
+      <h3>Tus prioridades durante estas semanas</h3>
+      <div class="prioridad-item"><span class="n">01</span><span>Respetar las cantidades indicadas la mayor parte del tiempo.</span></div>
+      <div class="prioridad-item"><span class="n">02</span><span>Volver al plan en la siguiente comida cuando algo cambie.</span></div>
+      <div class="prioridad-item"><span class="n">03</span><span>Registrar tus sensaciones y dudas para revisarlas juntas.</span></div>
+    </div>
+
+    <p class="nota-legal">Plan personal elaborado para Laura Fernandez. No debe utilizarse como referencia para otra persona.</p>
+  </section>
+
+  <section id="page-semanal" class="page">
+    <div id="dias-contenedor"></div>
+  </section>
+
+  <section id="page-claves" class="page">
+    <h2 class="bloque-titulo-pagina serif">Claves para avanzar</h2>
+    <p class="bloque-subtitulo-pagina">Siete ideas para tener siempre presentes</p>
+    <div id="claves-contenedor"></div>
+    <p class="mensaje-final">"Este plan es el punto de partida. Lo iremos ajustando según tu hambre, tu energía, tu rutina, tus entrenamientos y cómo evoluciones. Cuéntame lo que te resulte fácil, pero también aquello que te esté costando."</p>
+  </section>
+
+  <section id="page-compra" class="page">
+    <h2 class="bloque-titulo-pagina serif">Lista de la compra</h2>
+    <p class="compra-intro">Generada a partir de tus 7 días. Marca lo que ya tengas — se guarda aunque cierres la página.</p>
+    <div id="compra-contenedor"></div>
+    <button class="reset-btn" id="reset-compra">Desmarcar todo</button>
+  </section>
+</div>
+
+<script>
+const DIAS = [
+{ titulo:"Día 1", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas de pavo y aguacate",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","70 g"],
+      ["Pechuga de pavo en lonchas","70 g"],
+      ["Aguacate","40 g"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"]
+    ]}],
+    elaboracion:"Tuesta el pan, unta el aguacate machacado y añade el pavo por encima. Acompaña con la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Bowl de arroz con carne picada",
+    bloques:[{titulo:null, items:[
+      ["Arroz blanco o basmati","90 g en crudo"],
+      ["Carne picada de vacuno (≈14% grasa)","147 g en crudo"],
+      ["AOVE","6 g"],
+      ["Sal y especias","Al gusto"]
+    ]}],
+    elaboracion:"Cuece el arroz. Dora la carne picada en la sartén con el AOVE. Mezcla y sirve." },
+  { tipo:"Snack", receta:"Plátano y yogur de proteínas",
+    bloques:[{titulo:null, items:[
+      ["Plátano","1 unidad"],
+      ["Yogur de proteínas (Lidl o Mercadona, a elección)","1 unidad"]
+    ]}],
+    elaboracion:"Puedes tomarlo como snack o, si lo prefieres, incorporarlo como postre después de la comida o de la cena. Lo dejo a tu elección." },
+  { tipo:"Cena", receta:"Tortillas de atún, cottage y canónigos",
+    bloques:[{titulo:null, items:[
+      ["Tortilla de trigo","60 g en total"],
+      ["Atún al natural","2 latas"],
+      ["Queso cottage","70 g"],
+      ["Tomate","150 g"],
+      ["Canónigos","50 g"],
+      ["Sal y especias","Al gusto"]
+    ]}],
+    elaboracion:"Puedes usar una tortilla grande o dos pequeñas hasta completar los 60 g, a tu elección. Escurre bien el atún y distribuye todos los ingredientes sobre la tortilla o las tortillas. Puedes tomarlas frías o calentarlas ligeramente." }
+]},
+{ titulo:"Día 2", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas de pavo, cottage y aguacate",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","90 g"],
+      ["Pechuga de pavo en lonchas (mín. 90% carne)","80 g"],
+      ["Queso cottage","80 g"],
+      ["Aguacate","50 g"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"]
+    ]}],
+    elaboracion:"Tuesta el pan y añade el queso cottage, el aguacate y las lonchas de pavo. Acompaña con la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Pasta con pavo y aguacate",
+    bloques:[{titulo:null, items:[
+      ["Pasta seca","60 g"],
+      ["Pechuga de pavo","160 g en crudo"],
+      ["Aguacate","50 g"],
+      ["Sal y especias","Al gusto"]
+    ]}],
+    elaboracion:"Cuece la pasta. Cocina la pechuga de pavo a la plancha y córtala en tiras. Mezcla la pasta con el pavo y el aguacate cortado en dados." },
+  { tipo:"Snack", receta:"Piña con chocolate",
+    bloques:[{titulo:null, items:[
+      ["Piña al natural","4 rodajas"],
+      ["Chocolate","1 onza, 10 g"]
+    ]}],
+    elaboracion:"Escurre bien las rodajas de piña y acompáñalas con la onza de chocolate. Es una opción sencilla y fácil de transportar." },
+  { tipo:"Cena", receta:"Puré de patata y calabacín con picatostes y tortilla",
+    bloques:[
+      {titulo:"Puré", items:[
+        ["Patata","150 g en crudo"],
+        ["Calabacín","300 g en crudo"],
+        ["Leche semidesnatada","100 ml"],
+        ["AOVE","5 g"],
+        ["Sal, pimienta y especias","Al gusto"]
+      ]},
+      {titulo:"Acompañamiento", items:[
+        ["Picatostes","30 g"],
+        ["Huevo","2 unidades"]
+      ]}
+    ],
+    elaboracion:"Pela y cuece la patata junto con el calabacín. Escurre parte del agua y tritura con la leche, el AOVE, la sal y las especias. Añade los picatostes en el momento de servir. Prepara una tortilla con los dos huevos en una sartén antiadherente." }
+]},
+{ titulo:"Día 3", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas de jamón york y queso curado",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","80 g"],
+      ["Jamón york (mín. 90% carne)","80 g"],
+      ["Queso curado","20 g"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"]
+    ]}],
+    elaboracion:"Tuesta el pan y añade el jamón york y el queso curado. Acompaña con la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Arroz con hamburguesa de pollo y mozzarella",
+    bloques:[{titulo:null, items:[
+      ["Arroz blanco o basmati","70 g en crudo"],
+      ["Hamburguesa de pollo (mín. 90% carne)","100 g en crudo"],
+      ["Mozzarella rallada","40 g"],
+      ["Sal y especias","Al gusto"]
+    ]}],
+    elaboracion:"Cuece el arroz. Cocina la hamburguesa de pollo en una sartén o plancha y sírvela con el arroz y la mozzarella rallada por encima." },
+  { tipo:"Snack", receta:"Yogur de proteínas y manzana",
+    bloques:[{titulo:null, items:[
+      ["Yogur de proteínas (Lidl o Mercadona, a elección)","1 unidad"],
+      ["Manzana","1 unidad"]
+    ]}],
+    elaboracion:"Puedes tomar el yogur y la manzana como snack o, si lo prefieres, incorporarlos como postre después de la comida o de la cena. Lo dejo a tu elección." },
+  { tipo:"Cena", receta:"Patata con cottage, pavo y tomates cherry",
+    bloques:[{titulo:null, items:[
+      ["Patata","300 g en crudo"],
+      ["Queso cottage","100 g"],
+      ["Pechuga de pavo en lonchas (mín. 90% carne)","100 g"],
+      ["Tomates cherry","200 g"],
+      ["AOVE","5 g"],
+      ["Sal, pimienta, ajo en polvo, pimentón u otras especias","Al gusto"]
+    ]}],
+    elaboracion:"Lava la patata, pínchala varias veces con un tenedor y cocínala en el microondas hasta que quede tierna (también puedes cortarla en dados y cocinarla en un recipiente apto para microondas). Añade el queso cottage y las lonchas de pavo por encima, acompaña con los tomates cherry y termina con el AOVE, sal y especias al gusto." }
+]},
+{ titulo:"Día 4", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas de jamón serrano y tomate frito",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","70 g"],
+      ["Jamón serrano","60 g"],
+      ["Tomate frito sin azúcares añadidos","60 g"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"]
+    ]}],
+    elaboracion:"Tuesta el pan y añade el jamón serrano y el tomate frito. Acompaña con la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Tallarines con atún y zanahoria",
+    bloques:[{titulo:null, items:[
+      ["Tallarines","70 g en seco"],
+      ["Atún al natural","100 g escurridos"],
+      ["Zanahoria","150 g, una grande o dos medianas"],
+      ["AOVE","6 g"],
+      ["Agua de cocción","30-50 ml, opcional"],
+      ["Sal y especias","Al gusto"]
+    ]}],
+    elaboracion:"Cuece los tallarines. Cocina la zanahoria cortada en dados con un poco de agua y mézclala con los tallarines y el atún. Añade el AOVE al final y utiliza un poco de agua de cocción si necesitas que quede más jugoso." },
+  { tipo:"Snack", receta:"Skyr con almendras y plátano",
+    bloques:[{titulo:null, items:[
+      ["Skyr natural","150 g"],
+      ["Almendras naturales","20 g"],
+      ["Plátano","1 unidad"]
+    ]}],
+    elaboracion:"Mezcla el skyr con las almendras troceadas y acompáñalo con el plátano." },
+  { tipo:"Cena", receta:"Wraps de pavo, cottage y guacamole",
+    bloques:[{titulo:null, items:[
+      ["Wraps integrales","60 g en total"],
+      ["Pechuga de pavo en lonchas (mín. 90% carne)","100 g"],
+      ["Queso cottage","80 g"],
+      ["Guacamole","40 g"],
+      ["Canónigos","50 g"],
+      ["Sal, pimienta y especias","Al gusto"]
+    ]}],
+    elaboracion:"Calienta ligeramente los wraps si lo deseas y rellénalos con el queso cottage, el guacamole, las lonchas de pavo y los canónigos. Enrolla y sirve. No necesitas cocinar ningún ingrediente; puedes usar dos wraps pequeños o uno grande según el formato disponible, y añadir más canónigos si quieres aumentar el volumen de la cena." }
+]},
+{ titulo:"Día 5", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas con huevo revuelto y mozzarella",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","70 g"],
+      ["Huevo","1 unidad"],
+      ["Mozzarella fresca light","50 g escurridos"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"],
+      ["Sal, pimienta y orégano","Al gusto"]
+    ]}],
+    elaboracion:"Cocina el huevo revuelto en una sartén antiadherente sin aceite y añade la mozzarella al final para que se funda ligeramente. Sirve sobre las tostadas y acompaña con la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Patata con pavo y tomate",
+    bloques:[{titulo:null, items:[
+      ["Patata","350 g en crudo"],
+      ["Pechuga de pavo","180 g en crudo"],
+      ["Tomate frito sin azúcares añadidos","100 g"],
+      ["Sal, pimienta, ajo en polvo, pimentón y otras especias","Al gusto"]
+    ]}],
+    elaboracion:"Lava la patata y cocínala en el microondas, cocida o en la freidora de aire. Cocina la pechuga de pavo a la plancha, córtala en tiras y sírvela con la patata y el tomate frito. No necesitas añadir aceite. Elige preferiblemente un tomate frito que aporte unas 70-80 kcal por cada 100 g." },
+  { tipo:"Snack", receta:"Skyr con manzana y nueces",
+    bloques:[{titulo:null, items:[
+      ["Skyr natural","150 g"],
+      ["Manzana","1 unidad"],
+      ["Nueces naturales","20 g, ≈4-5 nueces enteras"]
+    ]}],
+    elaboracion:"Combina el skyr con la manzana troceada y las nueces. Puedes tomarlo como snack o, si lo prefieres, incorporarlo como postre después de la comida o de la cena." },
+  { tipo:"Cena", receta:"Puré de patata, calabacín y zanahoria con tortilla francesa",
+    bloques:[
+      {titulo:"Puré", items:[
+        ["Patata","150 g en crudo"],
+        ["Calabacín","200 g en crudo"],
+        ["Zanahoria","100 g en crudo"],
+        ["Leche semidesnatada","100 ml"],
+        ["AOVE","5 g"],
+        ["Sal, pimienta y especias","Al gusto"]
+      ]},
+      {titulo:"Acompañamiento", items:[
+        ["Huevo","2 unidades"]
+      ]}
+    ],
+    elaboracion:"Pela y cuece la patata y la zanahoria junto con el calabacín. Escurre parte del agua y tritura con la leche, el AOVE, la sal y las especias. Prepara una tortilla francesa con los dos huevos en una sartén antiadherente." }
+]},
+{ titulo:"Día 6", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas de pavo y AOVE con naranja",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","70 g"],
+      ["Pechuga de pavo en lonchas (mín. 90% carne)","60 g"],
+      ["AOVE","10 g"],
+      ["Naranja","1 unidad"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"]
+    ]}],
+    elaboracion:"Tuesta el pan, añade las lonchas de pavo y termina con el AOVE. Acompaña con la naranja, la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Pasta con pollo y tomate",
+    bloques:[{titulo:null, items:[
+      ["Pasta seca","70 g"],
+      ["Pechuga de pollo","150 g en crudo"],
+      ["Tomate (natural o triturado)","100 g"],
+      ["AOVE","5 g"],
+      ["Sal y especias","Al gusto"]
+    ]}],
+    elaboracion:"Cuece la pasta. Cocina la pechuga de pollo a la plancha y córtala en tiras. Mézclala con la pasta y el tomate, añade el AOVE al final y condimenta al gusto." },
+  { tipo:"Snack", receta:"Plátano con almendras",
+    bloques:[{titulo:null, items:[
+      ["Plátano","1 unidad"],
+      ["Almendras naturales","10 g"]
+    ]}],
+    elaboracion:"Puedes tomar el plátano y las almendras como snack o, si lo prefieres, incorporarlos como postre después de la comida o de la cena. Lo dejo a tu elección." },
+  { tipo:"Cena", receta:"Salmón con puré de patata y calabacín",
+    bloques:[
+      {titulo:"Salmón", items:[
+        ["Filete de salmón","170 g en crudo"],
+        ["Limón, sal, pimienta, ajo en polvo y otras especias","Al gusto"]
+      ]},
+      {titulo:"Puré", items:[
+        ["Patata","200 g en crudo"],
+        ["Calabacín","200 g en crudo"],
+        ["Leche semidesnatada","50 ml"],
+        ["Sal, pimienta y nuez moscada","Al gusto"]
+      ]}
+    ],
+    elaboracion:"Pela la patata y córtala junto con el calabacín. Cuece ambos ingredientes o cocínalos en el microondas hasta que estén tiernos. Tritura con la leche, la sal, la pimienta y la nuez moscada. Cocina el salmón a la plancha, en la freidora de aire, en el horno o en un recipiente apto para microondas. No es necesario añadir aceite al puré ni al salmón." }
+]},
+{ titulo:"Día 7", comidas:[
+  { tipo:"Desayuno", receta:"Tostadas de cottage y mermelada con naranja",
+    bloques:[{titulo:null, items:[
+      ["Pan de molde 100% integral","80 g"],
+      ["Queso cottage","100 g"],
+      ["Mermelada sin azúcares añadidos","30 g"],
+      ["Naranja","1 unidad"],
+      ["Leche semidesnatada","200 ml"],
+      ["Café","1 unidad"]
+    ]}],
+    elaboracion:"Tuesta el pan y añade el queso cottage y la mermelada. Acompaña con la naranja, la leche y el café, sin azúcar." },
+  { tipo:"Comida", receta:"Arroz con pavo, calabacín y guacamole",
+    bloques:[{titulo:null, items:[
+      ["Arroz blanco o basmati","80 g en crudo"],
+      ["Pechuga de pavo","180 g en crudo"],
+      ["Calabacín","200 g"],
+      ["Guacamole","60 g"],
+      ["Sal, pimienta, ajo en polvo, pimentón, limón y otras especias","Al gusto"]
+    ]}],
+    elaboracion:"Cuece el arroz. Corta el calabacín en dados y cocínalo en una sartén antiadherente o en el microondas. Cocina la pechuga de pavo a la plancha, córtala en tiras y mézclala con el arroz y el calabacín. Sirve con el guacamole y añade limón y especias al gusto. No es necesario añadir aceite." },
+  { tipo:"Snack", receta:"Skyr con almendras",
+    bloques:[{titulo:null, items:[
+      ["Skyr natural","150 g"],
+      ["Almendras naturales","10 g"]
+    ]}],
+    elaboracion:"Combina el skyr con las almendras. Puedes tomarlo como snack o, si lo prefieres, incorporarlo como postre después de la comida o de la cena." },
+  { tipo:"Cena", receta:"Tortilla rellena de atún y huevo",
+    bloques:[{titulo:null, items:[
+      ["Tortilla integral de trigo","60 g"],
+      ["Atún al natural","100 g escurridos"],
+      ["Huevo cocido","1 unidad"],
+      ["Canónigos","50 g"],
+      ["Tomate frito sin azúcares añadidos","80 g"],
+      ["Orégano, ajo y pimienta","Al gusto"]
+    ]}],
+    elaboracion:"Extiende el tomate sobre media tortilla. Añade el atún bien escurrido, el huevo troceado y los canónigos. Dobla la tortilla por la mitad y cocínala en una sartén, horno o freidora de aire hasta que quede ligeramente dorada. No es necesario añadir aceite." }
+]}
+];
+
+const CLAVES = [
+  "Mantén las cantidades también durante el fin de semana.",
+  "Una comida diferente no convierte el día entero en un día perdido.",
+  "Si algo cambia, vuelve al plan en la siguiente comida.",
+  "No necesitas compensar saltándote comidas, ayunando o añadiendo cardio.",
+  "Utiliza el aceite, aguacate, quesos y frutos secos en las cantidades indicadas.",
+  "Cuando cambies de producto o de marca, revisa la etiqueta o pregúntame.",
+  "Valora la evolución a través de la tendencia y del conjunto de tus sensaciones, no de un único peso aislado."
+];
+
+document.querySelectorAll('nav button').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('section.page').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('page-'+btn.dataset.page).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+const contDias = document.getElementById('dias-contenedor');
+
+DIAS.forEach((dia, i)=>{
+  const bloque = document.createElement('div');
+  bloque.className = 'dia-bloque' + (i===0 ? ' open' : '');
+
+  const header = document.createElement('div');
+  header.className = 'dia-header';
+  header.innerHTML = `<span class="dia-num">${String(i+1).padStart(2,'0')}</span>
+                       <span class="dia-titulo-txt">${dia.titulo}</span>
+                       <span class="dia-chevron">⌄</span>`;
+  header.addEventListener('click', ()=> bloque.classList.toggle('open'));
+
+  const cuerpo = document.createElement('div');
+  cuerpo.className = 'dia-cuerpo';
+  const inner = document.createElement('div');
+  inner.className = 'dia-cuerpo-inner';
+
+  dia.comidas.forEach(comida=>{
+    const block = document.createElement('div');
+    block.className = 'comida-bloque';
+
+    let html = `<div class="comida-tipo">${comida.tipo}</div>
+                <p class="comida-receta">${comida.receta}</p>`;
+
+    comida.bloques.forEach(b=>{
+      if(b.titulo){ html += `<div class="subbloque-titulo">${b.titulo}</div>`; }
+      html += `<table class="tabla-ing">`;
+      b.items.forEach(item=>{
+        html += `<tr><td>${item[0]}</td><td>${item[1]}</td></tr>`;
+      });
+      html += `</table>`;
+    });
+
+    if(comida.elaboracion){ html += `<div class="elaboracion">${comida.elaboracion}</div>`; }
+    block.innerHTML = html;
+    inner.appendChild(block);
+  });
+
+  cuerpo.appendChild(inner);
+  bloque.appendChild(header);
+  bloque.appendChild(cuerpo);
+  contDias.appendChild(bloque);
+});
+
+const contClaves = document.getElementById('claves-contenedor');
+CLAVES.forEach((texto, i)=>{
+  const el = document.createElement('div');
+  el.className = 'clave-item';
+  el.innerHTML = `<span class="num">${String(i+1).padStart(2,'0')}</span><span>${texto}</span>`;
+  contClaves.appendChild(el);
+});
+
+const CATEGORIAS = [
+  { nombre:"Proteínas y huevos", claves:["pavo","pollo","carne","salmón","atún","huevo","jamón","claras"] },
+  { nombre:"Lácteos y quesos", claves:["leche","queso","cottage","mozzarella","skyr","yogur","havarti","parmesano"] },
+  { nombre:"Frutas y verduras", claves:["aguacate","tomate","lechuga","acelga","manzana","plátano","fresas","mango","zanahoria","canónigos","naranja","guisantes","verduras"] },
+  { nombre:"Panes, cereales y pasta", claves:["pan de molde","arroz","tallarines","pasta seca","tortitas de maíz","tortilla de trigo","piadina","ñoquis","avena","picatostes","pan maxi"] },
+  { nombre:"Salsas, aceites y despensa", claves:["aove","aceite","tomate frito","mermelada","mostaza","salsa de soja","guacamole","salsa fresca de queso","salsa césar","café","almendras","nueces"] }
+];
+
+function categoriaDe(nombre){
+  const n = nombre.toLowerCase();
+  for(const cat of CATEGORIAS){
+    if(cat.claves.some(k => n.includes(k))) return cat;
+  }
+  return { nombre:"Otros" };
+}
+
+const EXCLUIR = ["sal","pimienta","especias","ajo","orégano","pimentón","perejil","canela","edulcorante","limón","lima","agua","agua de cocción","ajo en polvo"];
+function esExcluible(nombre){
+  const n = nombre.toLowerCase().trim();
+  return EXCLUIR.some(e => n === e || n.startsWith(e+","));
+}
+
+const agrupado = {};
+DIAS.forEach(dia=>{
+  dia.comidas.forEach(comida=>{
+    comida.bloques.forEach(bloque=>{
+      bloque.items.forEach(item=>{
+        const nombre = item[0].trim();
+        const cantidad = item[1].trim();
+        if(esExcluible(nombre) || cantidad.toLowerCase()==='al gusto') return;
+        if(!agrupado[nombre]) agrupado[nombre] = [];
+        agrupado[nombre].push(cantidad);
+      });
+    });
+  });
+});
+
+const porCategoria = {};
+CATEGORIAS.forEach(c => porCategoria[c.nombre] = []);
+porCategoria["Otros"] = [];
+
+Object.keys(agrupado).sort((a,b)=>a.localeCompare(b,'es')).forEach(nombre=>{
+  const cat = categoriaDe(nombre);
+  porCategoria[cat.nombre].push({ nombre, cantidades: agrupado[nombre] });
+});
+
+const contCompra = document.getElementById('compra-contenedor');
+const STORAGE_KEY = 'compra-laura-fernandez';
+let estadoGuardado = {};
+try{ estadoGuardado = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }catch(e){ estadoGuardado = {}; }
+
+Object.keys(porCategoria).forEach(nombreCat=>{
+  const items = porCategoria[nombreCat];
+  if(items.length === 0) return;
+
+  const catDiv = document.createElement('div');
+  catDiv.className = 'cat-block';
+  catDiv.innerHTML = `<div class="cat-title">${nombreCat}</div>`;
+
+  items.forEach(item=>{
+    const id = 'chk-' + nombreCat.replace(/\s+/g,'') + '-' + item.nombre.replace(/[^a-zA-Z0-9]/g,'');
+    const row = document.createElement('div');
+    row.className = 'item-compra' + (estadoGuardado[id] ? ' checked' : '');
+    row.innerHTML = `
+      <input type="checkbox" id="${id}" ${estadoGuardado[id] ? 'checked' : ''}>
+      <label for="${id}">${item.nombre}</label>
+      <span class="cantidad">${item.cantidades.join(' + ')}</span>
+    `;
+    const checkbox = row.querySelector('input');
+    checkbox.addEventListener('change', ()=>{
+      row.classList.toggle('checked', checkbox.checked);
+      estadoGuardado[id] = checkbox.checked;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoGuardado));
+    });
+    catDiv.appendChild(row);
+  });
+
+  contCompra.appendChild(catDiv);
+});
+
+document.getElementById('reset-compra').addEventListener('click', ()=>{
+  estadoGuardado = {};
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(estadoGuardado));
+  document.querySelectorAll('.item-compra input[type=checkbox]').forEach(chk=>{
+    chk.checked = false;
+    chk.closest('.item-compra').classList.remove('checked');
+  });
+});
+</script>
+</body>
+</html>
